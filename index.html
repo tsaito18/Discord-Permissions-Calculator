@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui">
+  <title>Discord Permissions Calculator</title>
+</head>
+
+<body>
+  <div id="app">
+    <v-app>
+      <v-main>
+        <v-app-bar>
+          <v-app-bar-title>Discord Permissions Calculator</v-app-bar-title>
+        </v-app-bar>
+        <v-container>
+          <v-row>
+            <v-col>
+              <span class="result">権限:&nbsp;<span class="mono">{{ calc }}</span></span><br />
+              計算式:&nbsp;<span class="mono">{{ calc }} = {{ formula.join(' | ') }}</span>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col v-for="permission in permissions" :key="permission.title" cols="12" sm="4">
+              <h2 class="title">{{ permission.title }}</h2>
+              <v-checkbox v-for="option in permission.options" :key="option.label" :label="option.label"
+                v-model="checked[option.value]" @change="reCalc(option.value)"></v-checkbox>
+            </v-col>
+          </v-row>
+        </v-container>
+      </v-main>
+    </v-app>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+  <script>
+    new Vue({
+      el: '#app',
+      vuetify: new Vuetify(),
+      data() {
+        return {
+          calc: 0,
+          checked: {},
+          formula: [],
+          permissions: [
+            {
+              title: '一般',
+              options: [
+                {
+                  label: 'チャンネルを見る',
+                  value: 1024
+                },
+                {
+                  label: 'チャンネルの管理',
+                  value: 16
+                },
+                {
+                  label: 'ロールの管理',
+                  value: 268435456
+                },
+                {
+                  label: '絵文字・スタンプの管理',
+                  value: 1073741824
+                },
+                {
+                  label: '監査ログを表示',
+                  value: 128
+                },
+                {
+                  label: 'サーバーインサイトを見る',
+                  value: 524288
+                },
+                {
+                  label: 'ウェブフックの管理',
+                  value: 536870912
+                },
+                {
+                  label: 'サーバー管理',
+                  value: 32
+                },
+                {
+                  label: '招待を作成',
+                  value: 1
+                },
+                {
+                  label: 'ニックネームの変更',
+                  value: 67108864
+                },
+                {
+                  label: 'ニックネームの管理',
+                  value: 134217728
+                },
+                {
+                  label: 'メンバーをキック',
+                  value: 2
+                }, {
+                  label: 'メンバーを BAN',
+                  value: 4
+                }, {
+                  label: 'メンバーをタイムアウト',
+                  value: 1099511627776
+                }, {
+                  label: 'イベントの管理',
+                  value: 8589934592
+                }, {
+                  label: '管理者',
+                  value: 8
+                },
+              ]
+            },
+            {
+              title: 'テキスト',
+              options: [
+                {
+                  label: 'メッセージを送信',
+                  value: 2048
+                }, {
+                  label: 'スレッドでメッセージを送信',
+                  value: 274877906944
+                }, {
+                  label: '公開スレッドを作成',
+                  value: 34359738368
+                }, {
+                  label: 'プライベートスレッドの作成',
+                  value: 68719476736
+                }, {
+                  label: '埋め込みリンク',
+                  value: 16384
+                }, {
+                  label: 'ファイルを添付',
+                  value: 32768
+                }, {
+                  label: 'リアクションの追加',
+                  value: 64
+                }, {
+                  label: '外部の絵文字を使用する',
+                  value: 262144
+                }, {
+                  label: '外部のスタンプを使用する',
+                  value: 137438953472
+                }, {
+                  label: '@everyone、@here、全てのロールにメンション',
+                  value: 131072
+                }, {
+                  label: 'メッセージの管理',
+                  value: 8192
+                }, {
+                  label: 'スレッドの管理',
+                  value: 17179869184
+                }, {
+                  label: 'メッセージ履歴を読む',
+                  value: 65536
+                }, {
+                  label: 'テキスト読み上げメッセージを送信する',
+                  value: 4096
+                }, {
+                  label: 'アプリコマンドを使う',
+                  value: 2147483648
+                },
+              ]
+            },
+            {
+              title: 'ボイス',
+              options: [
+                {
+                  label: '接続',
+                  value: 1048576
+                }, {
+                  label: '発言',
+                  value: 2097152
+                }, {
+                  label: 'WEB カメラ',
+                  value: 512
+                }, {
+                  label: 'ユーザーアクティビティ',
+                  value: 549755813888
+                }, {
+                  label: '音声検出を使用',
+                  value: 33554432
+                }, {
+                  label: '優先スピーカー',
+                  value: 256
+                }, {
+                  label: 'メンバーをミュート',
+                  value: 4194304
+                }, {
+                  label: 'メンバーのスピーカーをミュート',
+                  value: 8388608
+                }, {
+                  label: 'メンバーを移動',
+                  value: 16777216
+                }, {
+                  label: 'スピーカー参加をリクエスト',
+                  value: 4294967296
+                },
+              ]
+            }
+          ]
+        }
+      },
+      mounted() {
+        let hash = window.location.hash
+        hash = 1 < hash.length
+          ? hash.substring(1)
+          : null;
+
+        const t = Math.floor(hash / 4294967296);
+        const n = Math.floor(hash % 4294967296);
+
+        const permissions = [];
+        for (const permission of this.permissions) {
+          permissions.push(...permission.options);
+        }
+
+        for (const permission of permissions) {
+          if ((4294967296 <= permission.value && t & Math.floor(permission.value / 4294967296)) ||
+            (permission.value < 4294967296 && n & permission.value)) {
+            this.checked[permission.value] = true;
+            this.reCalc(permission.value)
+          }
+        }
+      },
+      methods: {
+        reCalc(num) {
+          if (this.checked[num]) {
+            this.calc += num
+            this.formula.push("0x" + num.toString(16))
+          } else {
+            this.calc -= num
+            this.formula.splice(this.formula.indexOf(num), 1)
+          }
+          history.pushState(null, null, "#" + this.calc)
+        }
+      }
+    })
+  </script>
+
+  <style>
+    .mono {
+      font-family: monospace;
+    }
+
+    .title {
+      margin-bottom: 10px;
+    }
+
+    .result {
+      font-size: 1.5em;
+    }
+
+    .v-messages {
+      min-height: 0;
+    }
+
+    .v-input--selection-controls {
+      margin-top: 0;
+      padding-top: 0;
+    }
+  </style>
+</body>
+
+</html>
